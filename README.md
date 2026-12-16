@@ -1,76 +1,34 @@
 # AI Product Engineering Toolkit
 
-A comprehensive skill library for building, analyzing, and launching AI-powered SaaS products. This toolkit covers the full product lifecycle — from reverse-engineering competitors to launching viral growth loops.
+A reusable library of AI engineering, product-development and SaaS skills. **Skills** describe a capability; **playbooks** describe repeatable procedures with evidence and gates. Executable tooling belongs in the appropriate source repository.
 
-## Skill Map
+## Navigation
 
-```
-skills/
-├── foundation/          # Core mental models every builder needs
-├── analysis/            # Dissect existing products and markets
-├── architecture/        # Design scalable, production-ready systems
-├── execution/           # Build fast — clone, rebuild, ship
-├── startup/             # Discover opportunities and generate ideas
-├── strategy/            # Design defensible, long-lasting products
-└── growth/              # Engineer virality and compounding loops
-```
+- [Skill Router](ROUTER.md) — match a task to the right `SKILL.md`.
+- [Agentic Development Workflow](playbooks/agentic-development-workflow.md) — feature branch → local gates → Cursor review → draft PR → human decision.
+- [Engineering Principles](foundation/engineering-principles/SKILL.md) and [AI Agent Builder](execution/ai-agent-builder/SKILL.md).
 
-## Skill Index
+## Skills by domain
 
-### 🧱 Foundation
-| Skill | Purpose |
-|-------|---------|
-| `engineering-principles` | Core principles for building reliable AI products |
-| `system-thinking` | Model complex systems and second-order effects |
-| `problem-solving-framework` | Structured approaches to ambiguous problems |
+| Folder | Focus |
+|---|---|
+| [foundation](foundation/) | Engineering principles, systems thinking, problem solving |
+| [analysis](analysis/) | Reverse engineering, feature extraction, competitors, pain points |
+| [architecture](architecture/) | SaaS and API design, database schemas, concurrency |
+| [execution](execution/) | Agent building, product rebuilding and rapid implementation |
+| [startup](startup/) | Micro-SaaS discovery and idea validation |
+| [strategy](strategy/) | Product moats and AI differentiation |
+| [growth](growth/) | Viral features and growth loops |
 
-### 🔍 Analysis
-| Skill | Purpose |
-|-------|---------|
-| `system-reverse-engineering` | Deconstruct how any product works under the hood |
-| `saas-feature-extraction` | Extract and catalog features from SaaS products |
-| `competitor-analysis` | Deep-dive competitive landscapes |
-| `pain-point-mining` | Uncover real user pain from signals and feedback |
+All existing domain skills remain at `<category>/<skill-name>/SKILL.md`; there is no extra `skills/` folder at repo root.
 
-### 🏗 Architecture
-| Skill | Purpose |
-|-------|---------|
-| `saas-architecture-patterns` | Battle-tested SaaS architecture blueprints |
-| `api-design-patterns` | Design clean, scalable APIs |
-| `database-schema-inference` | Infer and design data models from product behavior |
+## Conventions
 
-### ⚡ Execution
-| Skill | Purpose |
-|-------|---------|
-| `blackbox-app-cloning` | Clone any app from user-facing behavior alone |
-| `rapid-product-rebuild` | Ship a working version in days, not months |
-| `ai-agent-builder` | Design and implement AI agent architectures |
+- **Skill:** `<category>/<skill-name>/SKILL.md` with explicit purpose and activation criteria.
+- **Playbook:** `playbooks/<workflow-name>.md` with inputs, stages, gate conditions, evidence and escalation.
+- **Runtime code, logs, temporary worktrees:** Keep in the project repository, not this public library.
+- **Change policy:** Prefer small PRs; run checks and record actual outcomes; no unsupported claim of verification. No automatic merges.
 
-### 🚀 Startup
-| Skill | Purpose |
-|-------|---------|
-| `micro-saas-finder` | Find underserved niches for micro-SaaS products |
-| `startup-idea-generator` | Generate, score, and validate startup ideas |
+## Using the agentic workflow
 
-### 🛡 Strategy
-| Skill | Purpose |
-|-------|---------|
-| `product-moat-design` | Build defensible competitive advantages |
-| `ai-wrapper-detection` | Identify thin vs. deep AI product integrations |
-
-### 📈 Growth
-| Skill | Purpose |
-|-------|---------|
-| `viral-feature-design` | Design features that spread organically |
-| `growth-loop-engine` | Engineer compounding acquisition and retention loops |
-
-## Usage
-
-### Start with the Router
-**`skills/ROUTER.md`** is the master entry point. Read it first — it maps any user prompt to the right skill(s) via a decision tree, quick routing table, and power combos for multi-skill tasks.
-
-### Loading Skills
-Each skill lives in its own `SKILL.md`. Read the router → identify the relevant skill(s) → load those files before responding. Skills are composable — the router lists common multi-skill combinations for complex tasks.
-
-### Category READMEs
-Each category folder contains a `README.md` summarising the skills inside, when to use each, and useful combos. Skim these for orientation before diving into individual skills.
+Read the [playbook](playbooks/agentic-development-workflow.md), implement required deterministic checks in your **target project**, run a separate Cursor review on the whole change and open a draft PR. The Markdown document itself does not activate gates.

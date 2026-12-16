@@ -9,6 +9,12 @@ Read the user's prompt → match to one or more skills below → load those `SKI
 
 ---
 
+## Workflow routing
+
+If the task is about feature-branch implementation, automated quality gates, review of all code changes, or preparing a draft PR, read [Agentic Development Workflow](playbooks/agentic-development-workflow.md) **in addition to** any applicable skill. A playbook specifies a process and must not be treated as an executable gate.
+
+---
+
 ## Routing Decision Tree
 
 ```
@@ -95,7 +101,7 @@ Some tasks benefit from loading 2–3 skills together. Common combos:
 
 ## Routing Rules
 
-1. **Always load at least one skill** — even for general questions, a foundation skill applies.
+1. **Load relevant skills only** — do not force a skill for unrelated questions.
 2. **When in doubt, load the closest skill** — partial relevance beats no skill.
 3. **For complex tasks, stack skills** — use the Power Combos above.
 4. **Load skills before generating output** — read the SKILL.md first, then respond.
@@ -106,7 +112,7 @@ Some tasks benefit from loading 2–3 skills together. Common combos:
 ## Skill Directory
 
 ```
-skills/
+
 ├── ROUTER.md                          ← you are here
 │
 ├── foundation/
