@@ -13,6 +13,8 @@ Read the user's prompt → match to one or more skills below → load those `SKI
 
 If the task is about feature-branch implementation, automated quality gates, review of all code changes, or preparing a draft PR, read [Agentic Development Workflow](playbooks/agentic-development-workflow.md) **in addition to** any applicable skill. A playbook specifies a process and must not be treated as an executable gate.
 
+If the task is about validating AI-generated work, testing an implemented change, verifying acceptance criteria, checking regressions, or claiming completion, load [Verify](execution/verify/SKILL.md). The skill describes a procedure, **not** an executable gate; only observed test results and enforced policies establish evidence.
+
 ---
 
 ## Routing Decision Tree
@@ -34,7 +36,8 @@ User sends a prompt
         ├─► BUILDING something?
         │       ├── "clone / replicate this app"            →  execution/blackbox-app-cloning
         │       ├── "ship fast / MVP / rapid build"         →  execution/rapid-product-rebuild
-        │       └── "AI agent / autonomous workflow"        →  execution/ai-agent-builder
+        │       ├── "AI agent / autonomous workflow"        →  execution/ai-agent-builder
+        │       └── "verify / test / validate change"      →  execution/verify
         │
         ├─► FINDING an opportunity or idea?
         │       ├── "micro-SaaS / niche / small product"    →  startup/micro-saas-finder
@@ -70,6 +73,7 @@ User sends a prompt
 | "I want to clone Calendly" | `execution/blackbox-app-cloning` |
 | "Help me ship this in a week" | `execution/rapid-product-rebuild` |
 | "Build me an AI agent that does X" | `execution/ai-agent-builder` |
+| "Verify this implementation against acceptance criteria" | `execution/verify` |
 | "Find me a micro-SaaS niche" | `startup/micro-saas-finder` |
 | "Is this a good startup idea?" | `startup/startup-idea-generator` |
 | "How do I make this defensible?" | `strategy/product-moat-design` |
@@ -138,7 +142,8 @@ Some tasks benefit from loading 2–3 skills together. Common combos:
 │   ├── README.md
 │   ├── blackbox-app-cloning/SKILL.md
 │   ├── rapid-product-rebuild/SKILL.md
-│   └── ai-agent-builder/SKILL.md
+│   ├── ai-agent-builder/SKILL.md
+│   └── verify/SKILL.md
 │
 ├── startup/
 │   ├── README.md
