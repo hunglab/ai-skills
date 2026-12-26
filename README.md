@@ -6,7 +6,7 @@ A reusable library of AI engineering, product-development and SaaS skills. **Ski
 
 - [Skill Router](ROUTER.md) — match a task to the right `SKILL.md`.
 - [Agentic Development Workflow](playbooks/agentic-development-workflow.md) — feature branch → local gates → Cursor review → draft PR → human decision.
-- [Engineering Principles](foundation/engineering-principles/SKILL.md) and [AI Agent Builder](execution/ai-agent-builder/SKILL.md).
+- [Engineering Principles](foundation/engineering-principles/SKILL.md), [AI Agent Builder](execution/ai-agent-builder/SKILL.md), and [Verify](execution/verify/SKILL.md) — model-agnostic evidence-based completion.
 
 ## Skills by domain
 
